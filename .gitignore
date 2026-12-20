@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini
+/backend/log.txt
+/frontend/session_debug.txt
+/backend/package-lock.json
+/test.php
+/frontend/images/gcash.jpg

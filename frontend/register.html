@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      background: url('images/loginbackground.png') no-repeat center center / cover;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      color: #5a4e7c;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    h2::before {
+      content: "📝 ";
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 1rem;
+      background-color: #fff;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #a17fe0;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(161, 127, 224, 0.2);
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    #password {
+      padding-right: 80px;
+    }
+
+    #togglePassword {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6c63ff;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    #togglePassword:hover {
+      text-decoration: underline;
+    }
+
+    input[type="date"]::-webkit-inner-spin-button,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        opacity: 1;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(to right, #a17fe0, #6c63ff);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+      background: linear-gradient(to right, #8d6cd1, #574bd6);
+    }
+
+    p {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: #6c63ff;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #responseMessage {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      color: red;
+    }
+
+    @media (max-width: 480px) {
+      form {
+        padding: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form id="registrationForm">
+    <h2>Register as Customer</h2>
+
+    <input type="text" name="Name" placeholder="Full Name" required>
+    <input type="email" name="Email" placeholder="Email" required>
+
+    <input type="text" name="PhoneNumber" id="PhoneNumber" placeholder="Phone Number" required>
+
+    <input type="date" name="DateOfBirth" id="DateOfBirth" required>
+
+    <input type="text" name="Username" placeholder="Username" required>
+
+    <div class="password-container">
+      <input type="password" name="Password" id="password" placeholder="Password" required>
+      <span id="togglePassword">Show</span>
+    </div>
+
+    <input type="text" name="Address" placeholder="Full Address" required>
+
+    <button type="submit">Register</button>
+
+    <p id="responseMessage"></p>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </form>
+
+  <script>
+    // Toggle password visibility
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+      const type = passwordInput.type === "password" ? "text" : "password";
+      passwordInput.type = type;
+      this.textContent = type === "password" ? "Show" : "Hide";
+    });
+
+    // Phone validation
+    document.getElementById("PhoneNumber").addEventListener("input", function () {
+      const phonePattern = /^\+?\d{10,13}$/;
+      if (!phonePattern.test(this.value)) {
+        this.setCustomValidity("Enter a valid phone number (e.g., +639XXXXXXXXX).");
+      } else {
+        this.setCustomValidity("");
+      }
+    });
+
+    // AJAX submission
+    document.getElementById("registrationForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const formData = new FormData(this);
+
+      fetch("../backend/register.php", {
+        method: "POST",
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        const message = document.getElementById("responseMessage");
+        if (data.status === "success") {
+          window.location.href = data.redirect;
+        } else {
+          message.textContent = data.message;
+          message.style.color = "red";
+        }
+      })
+      .catch(error => console.error("Error:", error));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Online Bookstore</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      background: url('images/loginbackground.png') no-repeat center center / cover;
+
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      color: #5a4e7c;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    h2::before {
+      content: "📚 ";
+    }
+
+    label {
+      font-weight: 500;
+      color: #333;
+      margin: 8px 0 5px;
+      display: block;
+    }
+
+    select, input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 1rem;
+      background-color: #fff;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #a17fe0;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(161, 127, 224, 0.2);
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    #password {
+      padding-right: 80px;
+    }
+
+    #togglePassword {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6c63ff;
+      user-select: none;
+    }
+
+    #togglePassword:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(to right, #a17fe0, #6c63ff);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+      background: linear-gradient(to right, #8d6cd1, #574bd6);
+    }
+
+    p {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: #6c63ff;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      form {
+        padding: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form action="../backend/login.php" method="POST">
+    <h2>Login</h2>
+
+    <label for="role">Login as:</label>
+    <select name="role" id="role" required>
+      <option value="customer">Customer</option>
+      <option value="staff">Staff</option>
+      <option value="rider">Delivery Rider</option>
+    </select>
+
+    <label for="username">Username:</label>
+    <input type="text" name="username" id="username" placeholder="Enter your username" required>
+
+    <label for="password">Password:</label>
+    <div class="password-container">
+      <input type="password" name="password" id="password" placeholder="Enter your password" required>
+      <span id="togglePassword">Show</span>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <p>Not a customer yet? <a href="register.html">Register here</a></p>
+  </form>
+
+  <script>
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+      const type = passwordInput.type === "password" ? "text" : "password";
+      passwordInput.type = type;
+      this.textContent = type === "password" ? "Show" : "Hide";
+    });
+  </script>
+</body>
+</html> 
