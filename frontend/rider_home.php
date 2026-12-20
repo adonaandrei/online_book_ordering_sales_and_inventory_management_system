@@ -157,7 +157,7 @@ $conn->close();
 <nav>
     <a href="rider_home.php">Home</a>
     <a href="rider_returns.php">Assigned Returns</a>
-    <a href="/bookstore/backend/logout.php">Logout</a>
+    <a href="../backend/logout.php">Logout</a>
 </nav>
 
 <div class="welcome">

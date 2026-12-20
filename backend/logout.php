@@ -19,6 +19,6 @@ $_SESSION = [];
 session_destroy();
 
 // Redirect to login page
-header("Location: /bookstore/frontend/login.html");
+header("Location: ../frontend/login.html");
 exit;
 ?>

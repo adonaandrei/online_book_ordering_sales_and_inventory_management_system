@@ -125,7 +125,7 @@ $result = $conn->query($sql);
   <a href="staff_returns.php">Return Orders</a>
   <a href="assign_returns.php">Assign Returns</a>
   <a href="admin_manage_books.php">Manage Books</a>
-  <a href="/bookstore/backend/logout.php">Logout</a>
+  <a href="../backend/logout.php">Logout</a>
 </nav>
 
 <div class="returns-container">

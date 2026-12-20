@@ -199,7 +199,7 @@ $conn->close();
   <a href="customer_home.php">Home</a>
   <a href="order_status.php">Order Status</a>
   <a href="return_status.php">Return Status</a>
-  <a href="/bookstore/backend/logout.php">Logout</a>
+  <a href="../backend/logout.php">Logout</a>
 </nav>
 
 <div class="welcome">

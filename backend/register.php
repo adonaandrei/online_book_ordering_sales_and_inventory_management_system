@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($stmt) {
         $stmt->bind_param("sssssss", $name, $email, $phoneNumber, $dateOfBirth, $username, $password, $address);
         if ($stmt->execute()) {
-            echo json_encode(["status" => "success", "redirect" => "http://localhost/bookstore/frontend/login.html"]);
+            echo json_encode(["status" => "success", "redirect" => "login.html"]);
         } else {
             echo json_encode(["status" => "error", "message" => $stmt->error]);
         }
